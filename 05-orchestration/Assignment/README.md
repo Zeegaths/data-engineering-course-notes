@@ -44,3 +44,20 @@ Open <http://localhost:8080>, log in with `admin` / `admin`.
 Orchestration/dags/dex_pipeline.py 
 Add the screenshot  of your Airflow Successfull runs to the Readme
 ```
+
+## My submission
+
+DAG: `Orchestration/dags/dex_pipeline.py`
+
+- Schedule: cron `0 6 * * *`
+- State: `params` expose `from_block` and `to_block`
+- Retries: `retries=2`, `retry_delay` 2 minutes on `extract_swaps`
+- Alert: `on_failure_callback` posts dag_id, task_id, run_id and block range to Slack
+
+### Successful runs
+
+![Airflow successful runs](airflow_success.png)
+
+### Failure alert in Slack
+
+![Slack failure alert](slack_alert.png)
